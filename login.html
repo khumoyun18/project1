@@ -1,30 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kirish</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kirish | Sinov hisobi</title>
     <link rel="stylesheet" href="./login.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="icon" type="image/png" href="./nbu_logo-Photoroom.png">
+    <script src="./login.js" defer></script>
 </head>
 <body>
-    <div class="card">
-        <h1>Registratsiya</h1>
-        <div id="login-card">
-            <form id="myForm">
-                <input type="text" id="username" minlength="4" placeholder="Login" required><br><br>
-                <!-- <span id="usernameError"></span> -->
-                <input type="password" id="password" minlength="8" placeholder="Password" maxlength="16" required><br><br>
-                <!-- <span id="passwordError"></span> -->
-                <button type="submit">Kirish</button>
-            </form><br><br>
-            <p id="result" style="font-size: 20px;"></p>
+    <main class="auth-layout">
+        <a class="back-link" href="./index.html"><span aria-hidden="true">←</span> Bosh sahifa</a>
 
-            <script src="./login.js"></script>
-        </div>
-    </div>
+        <section class="auth-card" aria-labelledby="auth-title">
+            <header class="auth-header">
+                <h1 id="auth-title">Kirish</h1>
+                <p>Bu sinov hisobi. Shu loyiha uchun o‘ylab topilgan login va paroldan foydalaning.</p>
+            </header>
+
+            <nav class="auth-nav" aria-label="Hisob bo‘limlari">
+                <a id="login-tab" href="#login" aria-current="true">Kirish</a>
+                <a id="register-tab" href="#register">Ro‘yxatdan o‘tish</a>
+            </nav>
+
+            <form id="auth-form" method="post" novalidate>
+                <div class="field">
+                    <label for="username">Login</label>
+                    <input type="text" id="username" name="username" autocomplete="username"
+                        autocapitalize="none" spellcheck="false" minlength="4" maxlength="32" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Parol</label>
+                    <div class="password-field">
+                        <input type="password" id="password" name="password" autocomplete="current-password"
+                            minlength="8" maxlength="128" required>
+                        <button type="button" id="toggle-password" aria-controls="password confirm-password">Ko‘rsatish</button>
+                    </div>
+                    <p class="field-hint" id="password-hint" hidden>Kamida 8 ta belgi</p>
+                </div>
+
+                <div class="field" id="confirm-field" hidden>
+                    <label for="confirm-password">Parolni tasdiqlash</label>
+                    <input type="password" id="confirm-password" name="confirmPassword"
+                        autocomplete="new-password" maxlength="128" disabled>
+                </div>
+
+                <p class="form-message" id="auth-message" role="status"></p>
+                <button class="submit-button" id="auth-submit" type="submit" disabled>Kirish</button>
+            </form>
+            <noscript>Hisobdan foydalanish uchun JavaScript’ni yoqing.</noscript>
+        </section>
+    </main>
 </body>
 </html>

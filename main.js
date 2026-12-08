@@ -1,5 +1,7 @@
 const searchBtn = document.getElementById('searchBtn');
 const searchInput = document.getElementById('searchInput');
+const menuBtn = document.getElementById('burger_icon');
+const navLinks = document.getElementById('nav_links');
 
 const amountInput = document.querySelector("#amount");
 const directionSelect = document.querySelector("#direction");
@@ -27,21 +29,30 @@ const rates = {
 };
 
 
+function setSearchOpen(open) {
+    searchInput.classList.toggle('show', open);
+    searchBtn.setAttribute('aria-expanded', String(open));
+}
+
+function setMenuOpen(open) {
+    navLinks.classList.toggle('show', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+}
+
 searchBtn.addEventListener('click', () => {
-    searchInput.classList.toggle('show');
-    if (searchInput.classList.contains('show')) {
-        searchInput.focus(); 
+    const open = !searchInput.classList.contains('show');
+    setSearchOpen(open);
+    if (open) {
+        setMenuOpen(false);
+        searchInput.focus();
     }
 });
 
-
-function toggleMenu() {
-
-    document.querySelector("#nav_links").classList.toggle("show");
-
-}
-
-
+menuBtn.addEventListener('click', () => {
+    const open = !navLinks.classList.contains('show');
+    setMenuOpen(open);
+    if (open) setSearchOpen(false);
+});
 
 let darkBtn = document.querySelector("#dark_btn");
 
